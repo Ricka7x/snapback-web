@@ -46,6 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       type: "article",
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       authors: post.author ? [post.author] : [],
       images: [
         {
@@ -82,7 +83,7 @@ export default async function BlogPost({ params }: Props) {
     description: post.description,
     image: ["https://snapbackapp.com/assets/og-image.webp"],
     datePublished: `${post.date}T00:00:00Z`,
-    dateModified: `${post.date}T00:00:00Z`,
+    dateModified: `${post.updated ?? post.date}T00:00:00Z`,
     author: {
       "@type": "Organization",
       name: post.author || "Snapback Team",
@@ -220,6 +221,19 @@ export default async function BlogPost({ params }: Props) {
                   day: "numeric",
                 })}
               </time>
+              {post.updated && post.updated !== post.date && (
+                <>
+                  <span className="text-white/15 text-xs">·</span>
+                  <time dateTime={post.updated} className="text-white/40 text-xs font-mono">
+                    Updated{" "}
+                    {new Date(post.updated).toLocaleDateString("en-US", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
+                  </time>
+                </>
+              )}
               <span className="text-white/15 text-xs">·</span>
               <span className="text-white/40 text-xs font-mono bg-white/5 border border-white/10 rounded-full px-2.5 py-0.5">
                 {readingTime} min read
