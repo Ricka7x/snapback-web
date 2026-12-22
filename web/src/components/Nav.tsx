@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
-import { DOWNLOAD_URL, LATEST_VERSION, DISCOUNT_SOLD_OUT, PRO_AVAILABLE } from "@/lib/constants"
+import { DOWNLOAD_URL, LATEST_VERSION, DISCOUNT_SOLD_OUT, PRO_AVAILABLE, PRO_PRICE } from "@/lib/constants"
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowRightIcon } from "@phosphor-icons/react"
@@ -66,8 +66,8 @@ export default function Nav() {
           </span>
           {PRO_AVAILABLE ? (
             <>
-              <span className="sm:hidden">Snapback Pro is here · get it now</span>
-              <span className="hidden sm:inline">Snapback Pro is now available · get it now</span>
+              <span className="sm:hidden">Snapback Pro · {PRO_PRICE}, one-time</span>
+              <span className="hidden sm:inline">Snapback Pro adds a command palette, Spaces and custom layouts · {PRO_PRICE}, one-time</span>
             </>
           ) : DISCOUNT_SOLD_OUT ? (
             <>
