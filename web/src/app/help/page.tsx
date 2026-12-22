@@ -133,7 +133,7 @@ const sections = [
     items: [
       {
         q: "Does Snapback work with Rectangle or Magnet?",
-        a: "Yes. Snapback works alongside window management tools like Rectangle and Magnet without conflicts. If you already have a preferred window manager, you can disable Snapback's snapping functionality from Settings so there's no overlap and you can keep using your existing tool.",
+        a: "Yes. Snapback works alongside window management tools like Rectangle and Magnet without conflicts. If you already have a preferred window manager, you can change Snapback's shortcuts to different keys, or disable its snapping functionality from Settings and use it only as a workspace manager, so there's no overlap and you can keep using your existing tool.",
       },
       {
         q: "Does it work with macOS Spaces?",
