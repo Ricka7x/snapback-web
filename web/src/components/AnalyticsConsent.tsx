@@ -145,29 +145,29 @@ export function AnalyticsConsent() {
       role="dialog"
       aria-modal="false"
       aria-labelledby="cookie-title"
-      className="fixed inset-x-4 bottom-4 z-[90] max-w-[440px] rounded-2xl border border-white/10 bg-zinc-950 p-6 text-white shadow-2xl md:left-6 md:bottom-6"
+      className="fixed inset-x-4 bottom-4 z-[90] max-w-[440px] rounded-2xl border border-white/10 bg-zinc-950 p-4 text-white md:p-6 shadow-2xl md:left-6 md:bottom-6"
     >
-      <h2 id="cookie-title" className="font-display text-xl font-semibold">
+      <h2 id="cookie-title" className="font-display text-base font-semibold md:text-xl">
         Cookies, your call
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-white/70">
+      <p className="mt-1.5 text-xs leading-relaxed text-white/70 md:mt-2 md:text-sm">
         We&apos;d like to use Google Analytics and Microsoft Clarity (which can record anonymised sessions) to see how
         this site is used. They set cookies and share data with Google and Microsoft. Nothing loads unless you accept.
         Details in our <Link href="/cookies/" className="underline">cookie policy</Link> and{" "}
         <Link href="/privacy/" className="underline">privacy policy</Link>.
       </p>
-      <div className="mt-5 flex gap-3">
+      <div className="mt-3 flex gap-3 md:mt-5">
         <button
           type="button"
           onClick={() => decide("denied")}
-          className="flex-1 rounded-full border border-white/40 px-4 py-2.5 text-sm font-medium hover:bg-white hover:text-black"
+          className="flex-1 rounded-full border border-white/40 px-4 py-2 text-sm font-medium hover:bg-white hover:text-black md:py-2.5"
         >
           Decline
         </button>
         <button
           type="button"
           onClick={() => decide("granted")}
-          className="flex-1 rounded-full border border-white/40 px-4 py-2.5 text-sm font-medium hover:bg-white hover:text-black"
+          className="flex-1 rounded-full border border-white/40 px-4 py-2 text-sm font-medium hover:bg-white hover:text-black md:py-2.5"
         >
           Accept
         </button>

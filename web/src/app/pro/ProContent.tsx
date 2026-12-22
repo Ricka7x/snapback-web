@@ -3,6 +3,7 @@
 import { useState, useEffect, ChangeEvent } from "react"
 import { motion } from "framer-motion"
 import Image from "next/image"
+import Link from "next/link"
 import {
   ArrowRightIcon,
   CheckCircleIcon,
@@ -70,6 +71,7 @@ const features = [
     body: "One shortcut opens apps, loads projects, visits URLs, and runs commands. All together, automatically.",
     image: "/assets/deeplinks.webp",
     imageAlt: "Snapback Pro deep links",
+    link: { href: "/pro/guide/deeplinks/", label: "See supported apps and input formats" },
   },
   {
     badge: "Bulk Actions",
@@ -82,6 +84,59 @@ const features = [
 
 const proPrice = DISCOUNT_SOLD_OUT ? "$9.99" : "$7.49"
 const fullPrice = "$9.99"
+
+const comparisonRows: { label: string; free: boolean }[] = [
+  { label: "Window snapping (halves, thirds, quarters)", free: true },
+  { label: "Layouts", free: true },
+  { label: "Unlimited workspaces", free: true },
+  { label: "Multi-display support (up to six displays)", free: true },
+  { label: "One-shortcut save and restore", free: true },
+  { label: "Command palette", free: false },
+  { label: "Spaces", free: false },
+  { label: "Cycling HUDs", free: false },
+  { label: "Smart launchers (deep links)", free: false },
+  { label: "Custom layouts", free: false },
+  { label: "Adaptive resize", free: false },
+  { label: "Bulk actions", free: false },
+  { label: "Themes", free: false },
+  { label: "Priority support", free: false },
+]
+
+const proFaqs: { q: string; a: React.ReactNode }[] = [
+  {
+    q: "Is the free version limited?",
+    a: "No. Snapping, layouts, workspaces, multi-display support, and restore are all free. There is no account and no trial period, and those features are not moving behind a paywall.",
+  },
+  {
+    q: "Is Pro a subscription?",
+    a: `No. It is a one-time purchase of ${proPrice}, and your license never expires.`,
+  },
+  {
+    q: "Can I get a refund?",
+    a: (
+      <>
+        Yes. Email us within 14 days of buying and we will refund it in full, no explanation needed. The details are on
+        the{" "}
+        <Link href="/refunds/" className="text-white/80 underline decoration-white/30 hover:decoration-white">
+          refund page
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
+    q: "How many Macs can I use it on?",
+    a: "Your key can be active on a limited number of Macs at once. To move it, click Deactivate in the License tab on the old Mac, then activate on the new one. If you can no longer reach the old Mac, email support@66labs.dev and we will free it up.",
+  },
+  {
+    q: "What do I need to run it?",
+    a: "macOS 14.2 or later.",
+  },
+  {
+    q: "Should I try the free version first?",
+    a: "Yes, if you are unsure. The free version is the full window manager, so you can see whether Snapback fits how you work before you buy anything.",
+  },
+]
 
 // ---------------------------------------------------------------------------
 // Email form — used as primary CTA before launch, secondary after
@@ -477,6 +532,14 @@ export default function ProContent() {
                   <p className="text-zinc-400 text-lg leading-[1.8] font-text max-w-sm">
                     {feature.body}
                   </p>
+                  {"link" in feature && feature.link && (
+                    <Link
+                      href={feature.link.href}
+                      className="mt-5 inline-block text-white/70 text-sm underline decoration-white/30 hover:decoration-white hover:text-white transition-colors"
+                    >
+                      {feature.link.label}
+                    </Link>
+                  )}
                 </motion.div>
 
                 <motion.div
@@ -497,6 +560,72 @@ export default function ProContent() {
           </div>
         </div>
       </section>
+
+      {PRO_AVAILABLE && (
+        <>
+          {/* Free vs Pro */}
+          <section className="py-28 border-t border-white/5">
+            <div className="max-w-3xl mx-auto px-6 lg:px-12">
+              <h2 className="font-display text-[clamp(28px,4vw,48px)] font-semibold tracking-[-0.03em] text-white mb-10">
+                Free vs Pro
+              </h2>
+              <table className="w-full text-left text-base font-text">
+                <thead>
+                  <tr className="border-b border-white/10 text-zinc-400 text-sm">
+                    <th scope="col" className="py-3 pr-4 font-medium">
+                      Feature
+                    </th>
+                    <th scope="col" className="py-3 px-4 font-medium text-center w-24">
+                      Free
+                    </th>
+                    <th scope="col" className="py-3 pl-4 font-medium text-center w-24">
+                      Pro
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparisonRows.map((row) => (
+                    <tr key={row.label} className="border-b border-white/5">
+                      <th scope="row" className="py-3.5 pr-4 font-normal text-zinc-200">
+                        {row.label}
+                      </th>
+                      <td className="py-3.5 px-4 text-center">
+                        {row.free ? (
+                          <CheckCircleIcon size={18} weight="fill" className="inline text-accent" aria-label="Included" />
+                        ) : (
+                          <span className="text-zinc-600" aria-label="Not included">
+                            -
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-3.5 pl-4 text-center">
+                        <CheckCircleIcon size={18} weight="fill" className="inline text-accent" aria-label="Included" />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* Questions */}
+          <section className="py-28 border-t border-white/5">
+            <div className="max-w-3xl mx-auto px-6 lg:px-12">
+              <h2 className="font-display text-[clamp(28px,4vw,48px)] font-semibold tracking-[-0.03em] text-white mb-10">
+                Questions
+              </h2>
+              <div className="flex flex-col gap-8">
+                {proFaqs.map((faq) => (
+                  <div key={faq.q}>
+                    <h3 className="font-display text-xl font-semibold text-white mb-2">{faq.q}</h3>
+                    <p className="text-zinc-400 text-lg leading-[1.7] font-text">{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
 
       <BottomCTA />
 
