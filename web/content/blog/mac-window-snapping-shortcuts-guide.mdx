@@ -1,21 +1,51 @@
 ---
-title: "Mac Window Snapping Shortcuts (Complete Guide)"
-description: "Every keyboard shortcut for snapping windows on Mac. Built-in macOS tiling, third-party tools, and how to set up custom shortcuts for your workflow."
+title: "How to Snap Windows on Mac: Keyboard Shortcuts That Work"
+description: "The built-in Mac shortcuts for snapping windows, where they fall short (thirds, custom positions), and what to use when you need more."
 date: "2026-06-07"
 author: "Snapback Team"
 tags: ["keyboard shortcuts", "window snapping", "macOS", "productivity", "window manager"]
 published: true
 ---
 
-## macOS Built-In Window Snapping
+## Built-In Window Snapping on Mac
 
-macOS has had [basic window tiling](https://support.apple.com/guide/mac-help/use-tiled-windows-on-your-mac-mchlef287e5d/mac) since macOS Sequoia (macOS 15). Before that, the only built-in option was the green full-screen button. Here is what macOS offers natively:
+macOS has had [window tiling](https://support.apple.com/guide/mac-help/use-tiled-windows-on-your-mac-mchlef287e5d/mac) since Sequoia (macOS 15). Before that, the only built-in option was the green full-screen button. If you are on Sequoia or later, you get more than most people realize, including keyboard shortcuts.
 
-**Green button (hold):** Hover over the green button in the title bar. A menu appears with options to tile the window to the left or right half of the screen.
+### Keyboard shortcuts
 
-**Drag to edge (Sequoia only):** In macOS 15+, you can drag a window to the left or right edge of the screen to snap it to that half.
+These work in any app, no setup needed ([Apple's full list](https://support.apple.com/guide/mac-help/mchl9674d0b0/mac)). Fn is the Globe key on many newer keyboards.
 
-That is it. No thirds, no quarters, no keyboard shortcuts. For anything beyond basic left-right splitting, you need a third-party tool.
+| Action | Shortcut |
+|:---|:---|
+| Left half | Fn + Control + Left Arrow |
+| Right half | Fn + Control + Right Arrow |
+| Top half | Fn + Control + Up Arrow |
+| Bottom half | Fn + Control + Down Arrow |
+| Fill the screen | Fn + Control + F |
+| Center | Fn + Control + C |
+| Back to previous size | Fn + Control + R |
+| Active window left, next window right | Fn + Control + Shift + Left Arrow |
+
+The last row is handy when you want two windows side by side: it puts the current window on one side and the next one on the other. Add Shift with the other arrow keys to swap sides or stack them top and bottom.
+
+### With the mouse
+
+**Green button:** Hover over the green button in the title bar and pick a layout. Hold Option to see more.
+
+**Drag to an edge:** Drag a window to the left, right, or top edge and release when the highlight appears. Hold Option while dragging to snap into a corner.
+
+**Window menu:** In the menu bar, choose Window, then Move & Resize. The quarter layouts are listed there, along with the halves.
+
+### What it does not do
+
+macOS tiling covers halves, corners, fill, and center. It stops there:
+
+- **No thirds.** You cannot put a window in the left third or center third of the screen.
+- **No default shortcuts for corners.** The four quarter layouts have no keyboard shortcut out of the box.
+- **No custom positions.** Every layout is a fixed one. You cannot define your own sizes.
+- **No memory.** None of it remembers where your windows were. Disconnect a monitor and you start over.
+
+If halves and fill are enough for you, you may not need anything else. For thirds, custom spots, or getting a whole layout back, you need a third-party tool.
 
 ![Drag a window to snap it into place](/assets/snaps.webp)
 
@@ -136,7 +166,7 @@ Here are shortcut setups that work well for specific workflows:
 
 | Tool | Snapping Shortcuts | Customizable | Layout Shortcuts | Workspace Restore |
 |:---|:---|:---|:---|:---|
-| macOS native | None (drag only) | No | No | No |
+| macOS native (Sequoia+) | Halves, fill, center | Limited | Two windows side by side | No |
 | [Rectangle](https://github.com/rxhanson/Rectangle) | Yes | Yes | No | No |
 | Magnet | Yes | Limited | No | No |
 | BetterTouchTool | Yes | Yes | No | No |
