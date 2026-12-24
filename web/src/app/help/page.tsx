@@ -192,7 +192,7 @@ const sections = [
       },
       {
         q: "Where do I find my invoice or receipt?",
-        a: "Kelviq emails your receipt when you buy. Orders placed on Lemon Squeezy are at app.lemonsqueezy.com/my-orders until it closes on March 31, 2027, and the License tab in Snapback links there for licenses that have not moved yet.",
+        a: "Kelviq emails your receipt when you buy. Orders placed on Lemon Squeezy are at app.lemonsqueezy.com/my-orders until it closes on March 31, 2027. Sign in with the email you purchased with.",
       },
     ],
   },
