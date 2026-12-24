@@ -168,7 +168,7 @@ const sections = [
       },
       {
         q: "I lost my license key. How do I recover it?",
-        a: "Your key is in the order confirmation email from Kelviq, our payment provider (from Lemon Squeezy if you bought before the move). If you bought on Lemon Squeezy you can also find your orders by signing in at app.lemonsqueezy.com/my-orders with the email you purchased with, until it closes on March 31, 2027. If a license is already active in Snapback, the License tab has a Copy button next to your key.",
+        a: "Your key is in the order confirmation email from Kelviq, our payment provider. If a license is already active in Snapback, the License tab has a Copy button next to your key.",
       },
       {
         q: "How do I move my license to a new Mac?",
@@ -187,12 +187,12 @@ const sections = [
         a: "No. Snapback Pro is a one-time purchase and your license never expires.",
       },
       {
-        q: "Lemon Squeezy is closing. Do I need to do anything?",
-        a: "Update Snapback to the latest version and that is all. Your license keeps working, your key stays the same, and you do not need to buy anything again. The first time the new version opens, it moves your license to Kelviq, our new payment provider, by itself. If you do not update, Pro keeps working for a while but stops verifying after Lemon Squeezy closes on March 31, 2027.",
+        q: "I bought Pro a while ago. Do I need to do anything?",
+        a: "Update Snapback to the latest version and that is all. Your license keeps working, your key stays the same, and you do not need to buy anything again. The first time the new version opens, it moves your license to Kelviq, our payment provider, by itself. If you stay on a version older than 0.50.0, Pro keeps working for a while but stops verifying after March 31, 2027.",
       },
       {
         q: "Where do I find my invoice or receipt?",
-        a: "Kelviq emails your receipt when you buy. Orders placed on Lemon Squeezy are at app.lemonsqueezy.com/my-orders until it closes on March 31, 2027. Sign in with the email you purchased with.",
+        a: "Kelviq emails your receipt when you buy. If you cannot find it, email support@66labs.dev from the address you bought with.",
       },
     ],
   },
